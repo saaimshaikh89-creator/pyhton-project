@@ -1,0 +1,55 @@
+import subprocess
+
+# -------------------------------
+# 1. Create the .gitignore file
+# -------------------------------
+
+gitignore_content = """
+# Ignore virtual environment folders
+venv/
+.venv/
+
+# Ignore log files and log folders
+*.log
+logs/
+log/
+
+# Ignore dataset files and dataset directories
+dataset/
+datasets/
+*.csv
+*.tsv
+*.json
+*.zip
+*.pickle
+*.pkl
+*.h5
+*.db
+"""
+
+with open(".gitignore", "w") as f:
+    f.write(gitignore_content)
+
+# -------------------------------
+# 2. Verify by running git status
+# -------------------------------
+
+try:
+    result = subprocess.check_output(["git", "status"], text=True)
+except Exception as e:
+    result = f"Error running git status: {e}"
+
+# -------------------------------
+# 3. Output
+# -------------------------------
+
+print("=== Aim ===")
+print("Create a .gitignore to ignore venv folders, logs, and dataset files, then verify using git status.\n")
+
+print("=== Procedure ===")
+print("1. Write ignore rules into .gitignore.")
+print("2. Save the file.")
+print("3. Run `git status` to confirm ignored items do not appear.\n")
+
+print("=== Output (git status) ===")
+print(result)
